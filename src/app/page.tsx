@@ -9,6 +9,9 @@ interface CompanionDetail {
   mainCourse: string;
 }
 
+// URL fixa del QR: sempre apunta a l'inici del web de producció
+const QR_URL = 'https://benjami-maria-boda.vercel.app/';
+
 export default function Home() {
   const [formData, setFormData] = useState({
     name: '',
@@ -26,7 +29,7 @@ export default function Home() {
   const [qrSvg, setQrSvg] = useState('');
 
   useEffect(() => {
-    QRCode.toString(`${window.location.origin}/`, {
+    QRCode.toString(QR_URL, {
       type: 'svg',
       margin: 1,
       width: 220,
