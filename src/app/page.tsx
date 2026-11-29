@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import QRCode from 'qrcode';
 
 interface CompanionDetail {
   name: string;
@@ -22,6 +23,16 @@ export default function Home() {
   const [dietaryOther, setDietaryOther] = useState('');
   const [status, setStatus] = useState('');
   const [copiedIban, setCopiedIban] = useState(false);
+  const [qrSvg, setQrSvg] = useState('');
+
+  useEffect(() => {
+    QRCode.toString(`${window.location.origin}/`, {
+      type: 'svg',
+      margin: 1,
+      width: 220,
+      color: { dark: '#58442e', light: '#ffffff' },
+    }).then(setQrSvg).catch(() => setQrSvg(''));
+  }, []);
 
   const handleCompanionsChange = (count: number) => {
     const safeCount = Math.max(0, Math.min(10, count));
@@ -1017,6 +1028,30 @@ export default function Home() {
               </form>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* White spacer */}
+      <div className="section-spacer" />
+
+      {/* QR Section */}
+      <section id="qr" className="section" style={{ backgroundColor: '#ffffff' }}>
+        <div className="container text-center">
+          <p style={{ fontSize: '0.85rem', letterSpacing: '4px', textTransform: 'uppercase', color: 'var(--accent-gold)', fontWeight: 600, marginBottom: '6px' }}>
+            Comparteix-ho
+          </p>
+          <h2 className="section-title">Torna a l'Inici</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', marginBottom: '24px' }}>
+            Escaneja el codi QR per tornar a la pàgina principal o compartir-la amb altres convidats.
+          </p>
+          {qrSvg && (
+            <div
+              role="img"
+              aria-label="Codi QR que porta a l'inici de la pàgina"
+              style={{ display: 'inline-block', width: '220px', height: '220px', padding: '12px', background: '#ffffff', border: '1px solid rgba(197, 155, 78, 0.5)', borderRadius: '12px', boxSizing: 'content-box' }}
+              dangerouslySetInnerHTML={{ __html: qrSvg }}
+            />
+          )}
         </div>
       </section>
 
